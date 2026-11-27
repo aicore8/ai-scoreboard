@@ -17,6 +17,7 @@ import {
 } from "common/board";
 import { NUI_LAYER } from "@aicore8/shared";
 import { toCounts } from "./parse";
+import { setOverhead } from "./overhead";
 import { Roster } from "./roster";
 
 // Stacking among NUI pages (`NUI_LAYER`): set at start, not left to load order.
@@ -72,6 +73,7 @@ function refresh(): void {
 
 function show(): void {
   open = true;
+  setOverhead(settings.value.showIds && settings.value.overheadIds);
   roster.ensure();
   void triggerServerCallback(EVENTS.board)
     .then((raw) => {
@@ -84,6 +86,7 @@ function show(): void {
 function close(): void {
   if (!open) return;
   open = false;
+  setOverhead(false);
   send({ action: "close", data: null });
 }
 

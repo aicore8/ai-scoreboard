@@ -33,6 +33,8 @@ export interface Settings {
   /** Show character names (otherwise only ids). */
   showNames: boolean;
   showIds: boolean;
+  /** Ids over the heads of players within 10 m while the board is open (needs `showIds`). */
+  overheadIds: boolean;
   /** "hold": shown while the key is held; "toggle": one press opens, the next closes. */
   keyMode: "hold" | "toggle";
   /** Jobs whose on-duty counts show at the top. */
@@ -62,6 +64,7 @@ export function readSettings(raw: unknown): Settings {
   return {
     showNames: bool(s.showNames, false),
     showIds: bool(s.showIds, true),
+    overheadIds: bool(s.overheadIds, true),
     keyMode: s.keyMode === "toggle" ? "toggle" : "hold",
     jobs,
   };

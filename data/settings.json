@@ -20,5 +20,6 @@
       "label": "Taxi"
     }
   ],
-  "keyMode": "hold"
+  "keyMode": "hold",
+  "overheadIds": true
 }

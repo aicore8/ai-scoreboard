@@ -24,5 +24,7 @@
   "ADMIN_F_KEY_MODE": "Key works by",
   "ADMIN_H_KEY_MODE": "Hold: the board shows while the key is held. Press: one press opens it, the next press closes it.",
   "ADMIN_O_HOLD": "Holding it",
-  "ADMIN_O_TOGGLE": "Pressing to open and close"
+  "ADMIN_O_TOGGLE": "Pressing to open and close",
+  "ADMIN_F_OVERHEAD": "Ids over heads",
+  "ADMIN_H_OVERHEAD": "While the board is open, server ids float over players within 10 m. Needs ids shown."
 }

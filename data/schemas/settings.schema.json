@@ -15,6 +15,10 @@
       "description": "Show ids: The server id of each player.",
       "type": "boolean"
     },
+    "overheadIds": {
+      "description": "Ids over heads: While the board is open, server ids float over players within 10 m. Needs ids shown.",
+      "type": "boolean"
+    },
     "keyMode": {
       "description": "Key works by: Hold: the board shows while the key is held. Press: one press opens it, the next press closes it.",
       "enum": [

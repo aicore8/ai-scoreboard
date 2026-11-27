@@ -11,6 +11,7 @@ export const schema: PanelSchema = {
       sections: {
         showNames: { type: "bool" },
         showIds: { type: "bool" },
+        overheadIds: { type: "bool", optional: true },
         keyMode: { type: "enum", values: ["hold", "toggle"] },
         jobs: {
           type: "list",
@@ -29,7 +30,7 @@ export const schema: PanelSchema = {
           },
         },
       },
-      defaults: { keyMode: "hold" },
+      defaults: { keyMode: "hold", overheadIds: true },
     },
   },
   tabs: [
@@ -67,6 +68,12 @@ export const schema: PanelSchema = {
               path: "showIds",
               label: "ADMIN_F_IDS",
               hint: "ADMIN_H_IDS",
+            },
+            {
+              widget: "switch",
+              path: "overheadIds",
+              label: "ADMIN_F_OVERHEAD",
+              hint: "ADMIN_H_OVERHEAD",
             },
             {
               widget: "switch",
