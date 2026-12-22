@@ -9,7 +9,7 @@ HOME (hold, or press to open and close: panel "Key works by"): players online / 
 - Names are off by default (roleplay servers hide them); ids on.
 - Ids over heads (`client/board/overhead.ts`, kora_scoreboard GPL-3.0; panel `overheadIds`, only with ids shown): while the board is open, players within 10 m (visible, self included) are found every 500 ms and their `[id]` drawn with GTA text at head height; the per-frame draw runs only while someone is near.
 - The overlay takes no NUI focus: in hold mode the key's release closes it, in toggle mode the next press (a panel change closes an open board).
-- The key is a lib `Keybind` (`scoreboard_open`), so the owner sets it in ai-core's Keybinds tab, not in this panel; the Key card says so. No code fault was found in the mapping path (the panel's key gets its own `+scoreboard_open_<KEY>` mapping at once); if a set key still does nothing in game, check the Keybinds record's key and the player's own binding in GTA Settings > Key Bindings > FiveM.
+- The key is a lib `Keybind` (`scoreboard_open`), so the owner sets it in ai-core's Keybinds tab, not in this panel; the Key card says so. The panel's key gets its own `+scoreboard_open_<KEY>` mapping at once; when a set key does nothing in game, check the Keybinds record's key and the player's own binding in GTA Settings > Key Bindings > FiveM.
 
 ## Contracts
 
