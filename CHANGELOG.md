@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.1](https://github.com/aicore8/ai-scoreboard/compare/v0.2.0...v0.2.1) (2026-12-22)
+
+
+### Performance
+
+* **ui:** ship the variable Inter and Unbounded fonts, 11 font files instead of 64 ([5083bd3](https://github.com/aicore8/ai-scoreboard/commit/5083bd30657efd2cd8b76462b3e3bffcd95d2192))
+
+
+### Code Refactoring
+
+* **board:** draw the ids over heads on the lib loop ([ca3a990](https://github.com/aicore8/ai-scoreboard/commit/ca3a9901acdcc2f8891ebbeac1d835d7f018ec01))
+
+
+### Documentation
+
+* **rules:** match the note to the current code ([35922df](https://github.com/aicore8/ai-scoreboard/commit/35922df224b12eab32de417ca60bd09e2de57b66))
+
 ## [0.2.0](https://github.com/aicore8/ai-scoreboard/compare/v0.1.7...v0.2.0) (2026-11-28)
 
 
