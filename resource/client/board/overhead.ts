@@ -1,4 +1,4 @@
-import { cache, every } from "@aicore8/lib/client";
+import { cache, every, TickLoop } from "@aicore8/lib/client";
 
 /**
  * Server ids over the heads of players within 10 m while the board is open (kora_scoreboard client.lua, GPL-3.0).
@@ -6,7 +6,7 @@ import { cache, every } from "@aicore8/lib/client";
  */
 const RANGE = 10;
 let near: Array<{ ped: number; label: string }> = [];
-let tick: number | null = null;
+const drawLoop = new TickLoop(draw);
 
 function scan(): void {
   const [x = 0, y = 0, z = 0] = GetEntityCoords(cache.ped, false);
@@ -18,8 +18,7 @@ function scan(): void {
     if (Math.hypot(px - x, py - y, pz - z) <= RANGE)
       near.push({ ped, label: `[${GetPlayerServerId(player)}]` });
   }
-  if (near.length > 0 && tick === null) tick = setTick(draw);
-  else if (near.length === 0 && tick !== null) stopDraw();
+  drawLoop.set(near.length > 0);
 }
 
 function draw(): void {
@@ -39,16 +38,11 @@ function draw(): void {
   }
 }
 
-function stopDraw(): void {
-  if (tick !== null) clearTick(tick);
-  tick = null;
-}
-
 const scanner = every(500, scan, { active: false, name: "overhead ids" });
 
 export function setOverhead(on: boolean): void {
   scanner.set(on);
   if (on) return scan();
-  stopDraw();
   near = [];
+  drawLoop.set(false);
 }
